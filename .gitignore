@@ -26,5 +26,3 @@ test.bat
 /test
 scripts/set-package-version.cjs
 package-lock.json
-generate-lang-json.bat
-scripts/generate-lang-json.cjs

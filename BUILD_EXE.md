@@ -45,7 +45,18 @@ ksef-pdf-generator.exe --stream -t invoice --nrKSeF "123-2025-ABC" --qrCode "htt
 ```bash
 ksef-pdf-generator.exe ... --lang "lang\en.json"
 ```
-Plik z tłumaczeniami może być zlokalizowany w dowolnym miejscu. Musi być on zgodny ze strukturą, jaka znajduje się w repozytorium pod adresem [src/lib-public/i18n/lang/](https://github.com/Dzyszla/ksef-pdf-generator-win64/tree/main/src/lib-public/i18n/lang]
+Plik z tłumaczeniami może być zlokalizowany w dowolnym miejscu. Musi zawierać komplet kluczy w strukturze zgodnej z plikiem `pl.ts` (brakujące klucze zostaną wyświetlone w dokumencie jako nazwy kluczy).
+
+Repozytorium **nie zawiera** gotowych plików `*.json` - tłumaczenia są trzymane w źródłach TypeScript: [src/lib-public/i18n/lang/pl.ts](src/lib-public/i18n/lang/pl.ts) i [src/lib-public/i18n/lang/en.ts](src/lib-public/i18n/lang/en.ts). Plik JSON można uzyskać na jeden z dwóch sposobów:
+
+1. **Wygenerować ze źródeł** (po `npm install`):
+   ```bash
+   generate-lang-json.bat
+   ```
+   (lub `node scripts/generate-lang-json.cjs`). Powstają pliki `src/lib-public/i18n/lang/pl.json` i `en.json`.
+2. **Przygotować ręcznie** - przepisać zawartość obiektu `pl` (lub `en`) z pliku `.ts` do pliku JSON (klucze w cudzysłowach, bez przecinka za ostatnim elementem) i przetłumaczyć wartości na wybrany język.
+
+Aby dodać nowy język, wygenerowany `en.json` skopiuj pod nową nazwą (np. `de.json`), przetłumacz wartości i wskaż go parametrem `--lang`.
 
 
 ### Pomoc:
@@ -65,7 +76,7 @@ ksef-pdf-generator.exe --help
 - `--stream` - Tryb strumieniowy: XML ze stdin, PDF do stdout
 - `--watermark <tekst>` - Tekst umieszczany w tle strony (znak wodny) - dla faktur i UPO
 - `--creator <tekst>` - Nazwa aplikacji tworzącej dokument, zapisywana w metadanych PDF (pole `Creator`; domyślnie „Brak danych”). Pole `Producer` generator ustawia automatycznie.
-- `--lang <ścieżka>` - Generowanie faktury w innym języku - w parametrze <ścieżka> plik json z tłumaczeniami dla dokumentu (przykładowy plik w [src/lib-public/i18n/lang/](https://github.com/Dzyszla/ksef-pdf-generator-win64/tree/main/src/lib-public/i18n/lang]). Pliki `pl.json` i `en.json` są generowane ze źródeł `pl.ts` / `en.ts` poleceniem `node scripts/generate-lang-json.cjs` (lub `generate-lang-json.bat`) - uruchom je po aktualizacji z upstream.
+- `--lang <ścieżka>` - Generowanie faktury w innym języku - w parametrze <ścieżka> plik json z tłumaczeniami dla dokumentu. Pliki `pl.json` i `en.json` nie są częścią repozytorium - generuje się je ze źródeł `pl.ts` / `en.ts` poleceniem `node scripts/generate-lang-json.cjs` (lub `generate-lang-json.bat`); szczegóły w sekcji „Generowanie faktury PDF w innym języku”. Po aktualizacji z upstream wygeneruj je ponownie.
 - `-h, --help` - Wyświetla pomoc
 
 ## Uwagi
